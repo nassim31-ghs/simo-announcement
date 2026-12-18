@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06281c"/>
+      <stop offset="0.55" stop-color="#0a0f0d"/>
+      <stop offset="1" stop-color="#04150e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00c853"/>
+      <stop offset="1" stop-color="#69f0ae"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="700" cy="40" r="180" fill="#00c853" opacity="0.10"/>
+  <circle cx="60" cy="430" r="150" fill="#00c853" opacity="0.08"/>
+  <g transform="translate(400,118)">
+    <rect x="-46" y="-46" width="92" height="92" rx="24" fill="url(#accent)"/>
+    <path d="M0 -26 L0 14 M-20 -6 L0 14 L20 -6" stroke="#04150e" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-26" y="26" width="52" height="9" rx="4.5" fill="#04150e"/>
+  </g>
+  <text x="400" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="bold" fill="#ffffff">SIMO <tspan fill="#69f0ae">Downloader</tspan></text>
+  <text x="400" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#d7e8dd">حمّل الأغاني والفيديوهات من كل المواقع</text>
+  <text x="400" y="338" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#8fb8a2">YouTube • TikTok • Instagram • Facebook • X</text>
+  <g transform="translate(400,392)">
+    <rect x="-150" y="-27" width="300" height="54" rx="27" fill="#229ED9"/>
+    <text x="14" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">@tt_fhp</text>
+    <path d="M-118 0 L-88 -13 L-97 13 L-104 3 Z" fill="#ffffff"/>
+  </g>
+</svg>
