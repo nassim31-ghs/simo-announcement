@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v1.6/app-arm64-v8a-debug.apk",
-  "notes": "تصميم التدرج الليلي + مشغل كامل: قائمة، تكرار، خلط، سرعة، مؤقت نوم، موسيقى في الخلفية، فيديو في شاشة مصغرة",
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v1.8/app-arm64-v8a-debug.apk",
+  "notes": "الشاشة الرئيسية كيف التصميم المختار + مشغل كامل: موسيقى في الخلفية، شاشة مصغرة للفيديو، تكرار، خلط، سرعة، مؤقت نوم",
   "forceUpdate": false
 }
