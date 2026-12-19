@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v2.1/app-arm64-v8a-debug.apk",
-  "notes": "الشاشة الرئيسية كيف التصميم المختار عنصر بعنصر",
+  "versionCode": 13,
+  "versionName": "2.2",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v2.2/app-arm64-v8a-debug.apk",
+  "notes": "تسريع تحميل حقيقي 16 جزء بالتوازي + الشاشة الرئيسية كيف التصميم",
   "forceUpdate": false
 }
