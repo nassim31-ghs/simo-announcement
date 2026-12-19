@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v1.8/app-arm64-v8a-debug.apk",
-  "notes": "الشاشة الرئيسية كيف التصميم المختار + مشغل كامل: موسيقى في الخلفية، شاشة مصغرة للفيديو، تكرار، خلط، سرعة، مؤقت نوم",
+  "versionCode": 11,
+  "versionName": "2.0",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v2.0/app-arm64-v8a-debug.apk",
+  "notes": "خلفية توهج كيف التصميم + أزرار متدرجة + إصلاح المتصفح والشاشة المصغرة وإشعار الموسيقى",
   "forceUpdate": false
 }
