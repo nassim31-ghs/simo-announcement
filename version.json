@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v1.5/app-arm64-v8a-debug.apk",
-  "notes": "تصميم عصري جديد بإحساس آيفون + مشغل داخلي للفيديو والصوت مع شعار دوار + أيقونة جديدة HD",
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v1.6/app-arm64-v8a-debug.apk",
+  "notes": "تصميم التدرج الليلي + مشغل كامل: قائمة، تكرار، خلط، سرعة، مؤقت نوم، موسيقى في الخلفية، فيديو في شاشة مصغرة",
   "forceUpdate": false
 }
