@@ -1,7 +1,7 @@
 {
-  "versionCode": 26,
-  "versionName": "3.5",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.5/app-arm64-v8a-debug.apk",
-  "notes": "فيديو محجوب يتبدل وحدو + موسيقى أسرع + خروج بلا توقف",
+  "versionCode": 27,
+  "versionName": "3.6",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.6/app-arm64-v8a-debug.apk",
+  "notes": "بث NewPipe: موسيقى وفيديو مباشرة من التطبيق",
   "forceUpdate": false
 }
