@@ -1,7 +1,7 @@
 {
-  "versionCode": 28,
-  "versionName": "3.7",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.7/app-arm64-v8a-debug.apk",
-  "notes": "PiP مضبوط ويكبر + سجل بث للتشخيص",
+  "versionCode": 29,
+  "versionName": "3.8",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.8/app-arm64-v8a-debug.apk",
+  "notes": "موسيقى أسرع بلا رسالة فشل + مصغّر يكمل من نفس الثانية + PiP نظيف",
   "forceUpdate": false
 }
