@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versionName": "2.5",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v2.5/app-arm64-v8a-debug.apk",
-  "notes": "واجهة بسيطة + حذف التحميلات + بحث يوتيوب + مشغل بصورة وكلمات",
+  "versionCode": 17,
+  "versionName": "2.6",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v2.6/app-arm64-v8a-debug.apk",
+  "notes": "تصميم وميزات SnapTube بالتفصيل + مجموعات أغاني + مشغل Spotify",
   "forceUpdate": false
 }
