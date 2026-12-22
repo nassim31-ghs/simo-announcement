@@ -1,7 +1,7 @@
 {
-  "versionCode": 39,
-  "versionName": "4.8",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v4.8/app-arm64-v8a-debug.apk",
-  "notes": "أفلام Viu ببوسترات ومشغل داخلي",
+  "versionCode": 40,
+  "versionName": "4.9",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v4.9/app-arm64-v8a-debug.apk",
+  "notes": "تصنيفات الأفلام + تشغيل داخلي أقوى",
   "forceUpdate": false
 }
