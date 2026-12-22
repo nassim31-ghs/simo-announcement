@@ -1,7 +1,7 @@
 {
-  "versionCode": 27,
-  "versionName": "3.6",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.6/app-arm64-v8a-debug.apk",
-  "notes": "بث NewPipe: موسيقى وفيديو مباشرة من التطبيق",
+  "versionCode": 28,
+  "versionName": "3.7",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.7/app-arm64-v8a-debug.apk",
+  "notes": "PiP مضبوط ويكبر + سجل بث للتشخيص",
   "forceUpdate": false
 }
