@@ -1,7 +1,7 @@
 {
-  "versionCode": 37,
-  "versionName": "4.6",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v4.6/app-arm64-v8a-debug.apk",
-  "notes": "إصلاح البث والواجهة وقوائم التشغيل",
+  "versionCode": 38,
+  "versionName": "4.7",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v4.7/app-arm64-v8a-debug.apk",
+  "notes": "أفلام ومسلسلات Viu + إصلاح السفلي والثيم",
   "forceUpdate": false
 }
