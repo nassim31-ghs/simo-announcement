@@ -1,7 +1,7 @@
 {
-  "versionCode": 21,
-  "versionName": "3.0",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.0/app-arm64-v8a-debug.apk",
-  "notes": "كلش من التطبيق: مشاهدة وسماع بلا يوتيوب ولا متصفح",
+  "versionCode": 22,
+  "versionName": "3.1",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.1/app-arm64-v8a-debug.apk",
+  "notes": "بث أسرع + سماع في الخلفية بلا تحميل + ذات صلة + PiP",
   "forceUpdate": false
 }
