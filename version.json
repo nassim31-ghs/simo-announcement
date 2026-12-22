@@ -1,7 +1,7 @@
 {
-  "versionCode": 41,
-  "versionName": "5.0",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.0/app-arm64-v8a-debug.apk",
-  "notes": "أفلام عالمية + عائمة وحفظ الحالة",
+  "versionCode": 42,
+  "versionName": "5.1",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.1/app-arm64-v8a-debug.apk",
+  "notes": "كتالوج فوري + تشغيل عالمي",
   "forceUpdate": false
 }
