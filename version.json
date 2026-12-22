@@ -1,7 +1,7 @@
 {
-  "versionCode": 24,
-  "versionName": "3.3",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.3/app-arm64-v8a-debug.apk",
-  "notes": "السرعة في كلش: فيديو فوري وموسيقى أسرع",
+  "versionCode": 25,
+  "versionName": "3.4",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v3.4/app-arm64-v8a-debug.apk",
+  "notes": "موسيقى تكمل من نفس الثانية + نافذة الخطأ تتنحى",
   "forceUpdate": false
 }
