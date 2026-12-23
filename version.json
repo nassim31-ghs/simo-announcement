@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "5.4",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.4/app-arm64-v8a-debug.apk",
-  "notes": "نتائج موسيقى + جودة + تحكم المشغل",
+  "versionCode": 46,
+  "versionName": "5.5",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.5/app-arm64-v8a-debug.apk",
+  "notes": "تحميل أسرع + موسيقى ويوتيوب + بلا أفلام",
   "forceUpdate": false
 }
