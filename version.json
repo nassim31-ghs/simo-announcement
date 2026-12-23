@@ -1,7 +1,7 @@
 {
-  "versionCode": 43,
-  "versionName": "5.2",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.2/app-arm64-v8a-debug.apk",
-  "notes": "كتالوج أفلام مضمون يظهر فوراً",
+  "versionCode": 44,
+  "versionName": "5.3",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.3/app-arm64-v8a-debug.apk",
+  "notes": "نتائج بلا حد + بلاي ليست + شاشة كاملة + سرعة",
   "forceUpdate": false
 }
