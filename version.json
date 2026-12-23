@@ -1,7 +1,7 @@
 {
-  "versionCode": 48,
-  "versionName": "5.7",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.7/app-arm64-v8a-debug.apk",
-  "notes": "يوتيوب وميوزك وشورتس كيما الرسمي",
+  "versionCode": 49,
+  "versionName": "5.8",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.8/app-arm64-v8a-debug.apk",
+  "notes": "شورتس وموسيقى وبحث أسرع",
   "forceUpdate": false
 }
