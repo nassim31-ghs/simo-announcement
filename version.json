@@ -1,7 +1,7 @@
 {
-  "versionCode": 53,
-  "versionName": "6.2",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.2/app-arm64-v8a-debug.apk",
-  "notes": "أغاني الهاتف + سرعة جلب الرابط + بحث بالصوت",
+  "versionCode": 54,
+  "versionName": "6.3",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.3/app-arm64-v8a-debug.apk",
+  "notes": "بحث بالصوت 40 ثانية + إصلاح الخطأ",
   "forceUpdate": false
 }
