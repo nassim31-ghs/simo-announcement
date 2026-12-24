@@ -1,0 +1,14 @@
+{
+  "announcement": {
+    "id": "",
+    "image": "",
+    "link": "",
+    "message": "",
+    "title": ""
+  },
+  "apkUrl": "",
+  "forceUpdate": false,
+  "notes": "",
+  "versionCode": 129,
+  "versionName": "15.14.9"
+}
