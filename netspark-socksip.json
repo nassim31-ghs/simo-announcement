@@ -6,9 +6,9 @@
     "message": "",
     "title": ""
   },
-  "apkUrl": "",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v130/NetSpark-SocksIP-v130.apk",
   "forceUpdate": false,
-  "notes": "",
-  "versionCode": 129,
-  "versionName": "15.14.9"
+  "notes": "استخراج الكونفيغ بصيغة .spark وزر التحقق من التحديثات والإعلانات.",
+  "versionCode": 130,
+  "versionName": "15.14.10"
 }
