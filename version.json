@@ -1,7 +1,7 @@
 {
-  "versionCode": 50,
-  "versionName": "5.9",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v5.9/app-arm64-v8a-debug.apk",
-  "notes": "رف الشورتس وذات الصلة",
+  "versionCode": 51,
+  "versionName": "6.0",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.0/app-arm64-v8a-debug.apk",
+  "notes": "مشغل كيما الأصلي + تصغير داخل التطبيق",
   "forceUpdate": false
 }
