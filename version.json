@@ -1,7 +1,7 @@
 {
-  "versionCode": 58,
-  "versionName": "6.7",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.7/app-arm64-v8a-debug.apk",
-  "notes": "التحميلات (فيديو وموسيقى وصور) تتنشر في Download/SIMO_Downloads وتبان في المعرض ومدير الملفات، والقديمة العالقة في مجلد التطبيق تترحّل وحدها",
+  "versionCode": 59,
+  "versionName": "6.8",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.8/app-arm64-v8a-debug.apk",
+  "notes": "إصلاح خطأ 152 وبدء الموسيقى وفلاتر يوتيوب والرجوع من الشاشة الكاملة",
   "forceUpdate": false
 }
