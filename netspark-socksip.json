@@ -1,14 +1,14 @@
 {
-  "announcement": {
-    "id": "",
-    "title": "",
-    "message": "",
-    "link": "",
-    "image": ""
-  },
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v131/NetSpark-SocksIP-v131.apk",
+  "versionCode": 132,
+  "versionName": "15.14.12",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v132/SmokSIP-v132.apk",
+  "notes": "الاسم الجديد SmokSIP + يتثبت جنب الأصلية + تذكير كل 3 ساعات",
   "forceUpdate": false,
-  "notes": "تذكير يومي: لا تنسى الصلاة على النبي 🌺",
-  "versionCode": 131,
-  "versionName": "15.14.11"
+  "announcement": {
+    "id": "smoksip-rename-1",
+    "title": "التطبيق ولّى اسمو SmokSIP 🔥",
+    "message": "خوتي، التطبيق تبدّل اسمو إلى SmokSIP باش ما يتخلطش مع التطبيق الأول. قبل ما تثبّت النسخة الجديدة، صدّر الكونفيغات تاعك بصيغة .spark واحتفظ بيها، من بعد استوردها في SmokSIP. النسخة الجديدة تتثبّت جنب الأصلية عادي، والتذكير بالصلاة على النبي يوصلك كل 3 ساعات 🌺",
+    "link": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v132/SmokSIP-v132.apk",
+    "image": ""
+  }
 }
