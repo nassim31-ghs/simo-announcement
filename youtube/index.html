@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوتيوب بلا إعلانات — simo</title>
+<meta name="description" content="شاهد يوتيوب بلا إعلانات مزعجة: بحث، شورتس، قنوات، تعليقات واشتراكات.">
+<style>
+:root{--bg:#0f0f0f;--panel:#1a1a1a;--panel2:#272727;--text:#f1f1f1;--muted:#aaa;--red:#ff0033;--chip:#272727;--line:#2c2c2c}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(15,15,15,.96);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;white-space:nowrap}
+.logo .play{background:var(--red);border-radius:8px;width:34px;height:24px;display:grid;place-items:center;color:#fff;font-size:13px}
+.logo small{color:var(--muted);font-weight:500;font-size:12px}
+.searchwrap{flex:1;max-width:640px;margin:0 auto;position:relative}
+.searchbar{display:flex;border:1px solid #303030;border-radius:999px;overflow:hidden;background:#121212}
+.searchbar input{flex:1;background:none;border:0;outline:0;color:var(--text);padding:11px 16px;font-size:16px;min-width:0}
+.searchbar button{background:var(--panel2);padding:0 22px;font-size:17px}
+.suggest{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#212121;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.6);display:none;z-index:70}
+.suggest button{display:flex;width:100%;text-align:right;padding:11px 16px;gap:10px;font-size:15px}
+.suggest button:hover{background:#303030}
+.avatar{width:36px;height:36px;border-radius:50%;background:#7b1fa2;display:grid;place-items:center;font-weight:700;flex:none}
+.layout{display:flex}
+nav.side{width:210px;flex:none;padding:12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+nav.side button{display:flex;gap:14px;align-items:center;width:100%;padding:11px 12px;border-radius:10px;font-size:15px;text-align:right}
+nav.side button:hover,nav.side button.on{background:var(--panel2)}
+main{flex:1;min-width:0;padding:8px 20px 90px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{background:var(--chip);padding:8px 14px;border-radius:9px;white-space:nowrap;font-weight:600;font-size:14px}
+.chip.on{background:#f1f1f1;color:#0f0f0f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px 16px;padding-top:8px}
+.card{cursor:pointer}.thumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.dur{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(0,0,0,.8);padding:2px 6px;border-radius:6px;font-size:12px;direction:ltr}
+.card h3{margin:10px 0 4px;font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--muted);font-size:13px;line-height:1.7}
+.rowline{display:flex;gap:10px}.rowline .uav{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333;flex:none;margin-top:10px}
+h2.sec{font-size:20px;margin:22px 0 6px}
+.shortsrow{display:grid;grid-auto-flow:column;grid-auto-columns:180px;gap:12px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
+.shortsrow::-webkit-scrollbar{display:none}
+.scard{cursor:pointer}.scard .thumb{aspect-ratio:9/16;border-radius:14px}
+.scard h3{font-size:14px;margin:8px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:12px 0}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.watch.theater{grid-template-columns:minmax(0,1fr)}
+.stage{position:relative}
+.ambient{position:absolute;inset:-30px -10px auto;height:120%;background-size:cover;background-position:center;filter:blur(60px) saturate(1.6);opacity:.55;z-index:0;pointer-events:none;border-radius:40px}
+.playerbox{position:relative;z-index:1;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.playerbox iframe{width:100%;height:100%;border:0}
+.watch.theater .playerbox{border-radius:0;margin-inline:-20px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+.pill{background:var(--panel2);padding:9px 15px;border-radius:999px;font-weight:600;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.pill.on{background:#f1f1f1;color:#0f0f0f}.pill:disabled{opacity:.4;cursor:default}
+h1.vtitle{font-size:21px;line-height:1.5;margin:14px 0 8px}
+.chanrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0}
+.chanrow img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#333}
+.subbtn{background:#f1f1f1;color:#0f0f0f;font-weight:700;padding:10px 18px;border-radius:999px}
+.subbtn.on{background:var(--panel2);color:var(--text)}
+.desc{background:var(--panel);border-radius:14px;padding:14px;white-space:pre-wrap;line-height:1.8;font-size:14px;margin:10px 0}
+.relitem{display:flex;gap:10px;cursor:pointer;padding:7px 0}
+.relitem .thumb{width:168px;flex:none;border-radius:10px}
+.relitem h3{font-size:14px;margin:2px 0 4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.comment{display:flex;gap:12px;padding:14px 0}
+.comment .cav{width:40px;height:40px;border-radius:50%;background:#37474f;display:grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.comment .cav img{width:100%;height:100%;object-fit:cover}
+.comment .who{font-size:13px;color:var(--muted)} .comment .who b{color:var(--text)}
+.comment p{margin:5px 0;line-height:1.7;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.badge{background:var(--panel2);border-radius:6px;padding:1px 7px;font-size:11px;margin-inline-start:6px}
+.replies{margin-inline-start:52px}
+.sortrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fs{position:fixed;inset:0;background:#000;z-index:200;display:none}
+.fs.open{display:block}
+.fs .rot{position:absolute;top:50%;left:50%;transform-origin:center}
+.fs iframe{width:100%;height:100%;border:0}
+.fsbtn{position:absolute;z-index:5;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:48px;height:48px;font-size:20px;display:grid;place-items:center}
+#fsExit{top:16px;inset-inline-start:16px}#fsPrev{top:50%;inset-inline-start:14px}#fsNext{top:50%;inset-inline-end:14px}#fsRotate{bottom:16px;inset-inline-start:16px}
+.shortsfeed{height:calc(100vh - 57px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.shortsfeed::-webkit-scrollbar{display:none}
+.shortitem{height:100%;scroll-snap-align:start;display:grid;place-items:center;position:relative}
+.shortbox{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:16px;overflow:hidden}
+@media(max-width:560px){.shortbox{width:100%;height:100%;border-radius:0}}
+.shortbox iframe,.shortbox>img{width:100%;height:100%;object-fit:cover;border:0}
+.shortinfo{position:absolute;bottom:0;inset-inline:0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:3}
+.shortrail{position:absolute;bottom:90px;inset-inline-end:10px;display:flex;flex-direction:column;gap:14px;z-index:4}
+.shortrail button{width:50px;height:50px;border-radius:50%;background:rgba(39,39,39,.85);font-size:20px;display:grid;place-items:center}
+.chanhead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px 0}
+.chanhead img.av{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.banner{width:100%;aspect-ratio:6/1;object-fit:cover;border-radius:16px;background:#222}
+.empty{color:var(--muted);text-align:center;padding:60px 20px;line-height:2}
+.spin{width:42px;height:42px;border:4px solid #333;border-top-color:#fff;border-radius:50%;margin:70px auto;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:84px;inset-inline-start:50%;transform:translateX(50%);background:#f1f1f1;color:#0f0f0f;padding:11px 20px;border-radius:12px;font-weight:600;z-index:300;display:none;max-width:92vw;text-align:center}
+.bottomnav{display:none}
+@media(max-width:900px){
+ nav.side{display:none} main{padding:6px 12px 96px}
+ .watch{grid-template-columns:minmax(0,1fr)}
+ .logo span{display:none}
+ .bottomnav{display:flex;position:fixed;bottom:0;inset-inline:0;background:rgba(15,15,15,.97);border-top:1px solid var(--line);z-index:60;padding-bottom:env(safe-area-inset-bottom)}
+ .bottomnav button{flex:1;padding:9px 0 7px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .bottomnav button b{font-size:20px;font-weight:400}
+ .bottomnav button.on{color:#fff}.bottomnav button{color:#ccc}
+ .grid{grid-template-columns:1fr}
+ .relitem .thumb{width:140px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#/"><span class="play">▶</span><span>يوتيوب بلا إعلانات</span><small>simo</small></a>
+  <div class="searchwrap">
+    <form class="searchbar" id="searchForm">
+      <input id="searchInput" placeholder="ابحث أو الصق رابط يوتيوب" autocomplete="off">
+      <button type="submit" aria-label="بحث">🔍</button>
+    </form>
+    <div class="suggest" id="suggest"></div>
+  </div>
+  <div class="avatar">S</div>
+</header>
+<div class="layout">
+  <nav class="side" id="sideNav"></nav>
+  <main id="app"><div class="spin"></div></main>
+</div>
+<nav class="bottomnav" id="bottomNav"></nav>
+<div class="fs" id="fs">
+  <div class="rot" id="fsRot"></div>
+  <button class="fsbtn" id="fsExit" title="خروج">✕</button>
+  <button class="fsbtn" id="fsPrev" title="السابق">⏮</button>
+  <button class="fsbtn" id="fsNext" title="التالي">⏭</button>
+  <button class="fsbtn" id="fsRotate" title="تدوير">⟳</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const APIS=["https://api.piped.private.coffee","https://pipedapi.ducks.party"];
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("simo-yt-"+k))??d}catch{return d}},set(k,v){localStorage.setItem("simo-yt-"+k,JSON.stringify(v))}};
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",2600)}
+async function api(path){
+  let err;
+  for(const base of APIS){
+    try{
+      const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
+      if(!r.ok)throw new Error(r.status);
+      const d=await r.json();
+      if(d&&d.error)throw new Error(d.error);
+      return d;
+    }catch(e){err=e}
+  }
+  throw err||new Error("api");
+}
+const vidOf=u=>{const m=String(u||"").match(/[?&]v=([\w-]{6,})/);return m?m[1]:null};
+const chanOf=u=>{const m=String(u||"").match(/\/channel\/([\w-]+)/);return m?m[1]:null};
+function fmtDur(s){if(s==null||s<0)return"";s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")}
+function fmtNum(n){if(n==null||n<0)return"";return new Intl.NumberFormat("ar",{notation:"compact",maximumFractionDigits:1}).format(n)}
+function ago(ts){if(!ts)return"";const d=(Date.now()-ts)/1000;const u=[[31536000,"سنة"],[2592000,"شهر"],[604800,"أسبوع"],[86400,"يوم"],[3600,"ساعة"],[60,"دقيقة"]];for(const[s,w]of u)if(d>=s)return"قبل "+Math.floor(d/s)+" "+w;return"الآن"}
+const thumbOf=(v,id)=>v.thumbnail||("https://i.ytimg.com/vi/"+id+"/hqdefault.jpg");
+
+/* ---------- navigation ---------- */
+const NAV=[["#/","🏠","الرئيسية"],["#/shorts","▶","Shorts"],["#/subs","📺","الاشتراكات"],["#/library","👤","أنت"]];
+function renderNav(){
+  const h=location.hash||"#/";
+  const html=NAV.map(([href,icon,label])=>`<button data-href="${href}" class="${h===href||(href==="#/"&&h==="#/")?"on":""}"><b>${icon}</b>${label}</button>`).join("");
+  $("#sideNav").innerHTML=html;$("#bottomNav").innerHTML=html;
+  document.querySelectorAll("[data-href]").forEach(b=>b.onclick=()=>location.hash=b.dataset.href);
+}
+
+/* ---------- cards ---------- */
+function card(v){
+  const id=vidOf(v.url);if(!id)return"";
+  return `<div class="card" onclick="goWatch('${id}')">
+    <div class="thumb"><img loading="lazy" src="${esc(thumbOf(v,id))}" alt="">${v.duration?`<span class="dur">${fmtDur(v.duration)}</span>`:""}</div>
+    <div class="rowline">${v.uploaderAvatar?`<img class="uav" loading="lazy" src="${esc(v.uploaderAvatar)}" alt="">`:""}
+    <div><h3>${esc(v.title)}</h3><div class="meta">${esc(v.uploaderName||"")}${v.uploaderVerified?" ✓":""}<br>${v.views!=null?fmtNum(v.views)+" مشاهدة":""}${v.uploaded?" • "+ago(v.uploaded):""}</div></div></div></div>`;
+}
+function shortCard(v){
+  const id=vidOf(v.url);if(!id)return"";
+  return `<div class="scard" onclick="location.hash='#/shorts/${id}'"><div class="thumb"><img loading="lazy" src="${esc(thumbOf(v,id))}" alt=""></div><h3>${esc(v.title)}</h3><div class="meta">${v.views!=null?fmtNum(v.views)+" مشاهدة":""}</div></div>`;
+}
+window.goWatch=id=>{location.hash="#/watch/"+id};
+const loading=()=>{app.innerHTML='<div class="spin"></div>'};
+const fail=m=>{app.innerHTML=`<div class="empty">${esc(m||"تعذّر جلب البيانات، تحقق من الإنترنت وعاود المحاولة")}<br><button class="pill" onclick="route()">إعادة المحاولة</button></div>`};
+
+/* ---------- home ---------- */
+const CATS=["الكل","موسيقى","ألعاب","رياضة","أخبار","كوميديا","طبخ","تقنية","أفلام","وثائقي","كرة القدم","راي","أنمي"];
+let homeCat="الكل";
+async function home(){
+  loading();
+  try{
+    let items;
+    if(homeCat==="الكل")items=await api("/trending?region=DZ");
+    else items=(await api("/search?q="+encodeURIComponent(homeCat)+"&filter=videos")).items;
+    items=(items||[]).filter(v=>v.type==="stream"||vidOf(v.url));
+    const shorts=items.filter(v=>v.isShort||(v.duration&&v.duration<=62));
+    const normal=items.filter(v=>!shorts.includes(v));
+    app.innerHTML=`<div class="chips">${CATS.map(c=>`<button class="chip ${c===homeCat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}</div>
+      ${shorts.length?`<h2 class="sec">Shorts</h2><div class="shortsrow">${shorts.map(shortCard).join("")}</div>`:""}
+      <div class="grid">${normal.map(card).join("")}</div>`;
+  }catch(e){fail()}
+}
+window.setCat=c=>{homeCat=c;home()};
+
+/* ---------- search ---------- */
+let searchFilter="all";
+async function searchPage(q){
+  loading();
+  const filters=[["all","الكل"],["videos","فيديوهات"],["channels","قنوات"],["playlists","قوائم تشغيل"]];
+  try{
+    const d=await api("/search?q="+encodeURIComponent(q)+"&filter="+searchFilter);
+    const items=d.items||[];
+    app.innerHTML=`<div class="filters">${filters.map(([f,l])=>`<button class="chip ${f===searchFilter?"on":""}" onclick="setFilter('${f}','${esc(q).replace(/'/g,"\\'")}')">${l}</button>`).join("")}</div>
+    ${items.length?`<div class="grid">${items.map(v=>{
+      if(v.type==="channel"){const cid=chanOf(v.url);return `<div class="card" onclick="location.hash='#/channel/${cid}'"><div class="chanhead"><img class="av" src="${esc(v.thumbnail||"")}" alt=""><div><h3>${esc(v.name||"")}</h3><div class="meta">${v.subscribers!=null?fmtNum(v.subscribers)+" مشترك":""}<br>${esc(v.description||"")}</div></div></div></div>`}
+      if(v.type==="playlist")return `<div class="card"><div class="thumb"><img loading="lazy" src="${esc(v.thumbnail||"")}" alt=""></div><h3>${esc(v.name||"")}</h3><div class="meta">${esc(v.uploaderName||"")} • ${v.videos!=null?v.videos+" فيديو":""}</div></div>`;
+      return card(v)}).join("")}</div>`:'<div class="empty">لا توجد نتائج</div>'}`;
+  }catch(e){fail()}
+}
+window.setFilter=(f,q)=>{searchFilter=f;searchPage(q)};
+
+/* ---------- watch ---------- */
+let watchStack=[],currentRelated=[],currentVideo=null,ambientOn=store.get("ambient",true),theaterOn=store.get("theater",false);
+function embedSrc(id,extra){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=0&rel=0&playsinline=1"+(extra||"")}
+async function watch(id){
+  loading();window.scrollTo(0,0);
+  if(watchStack[watchStack.length-1]!==id)watchStack.push(id);
+  let meta=null,related=[],desc="",likes=null,views=null,chanId=null,chanName="",chanAvatar="",subs=null;
+  try{
+    const s=await api("/streams/"+id);
+    meta=s;desc=s.description||"";likes=s.likes;views=s.views;chanId=chanOf(s.uploaderUrl);chanName=s.uploader||"";chanAvatar=s.uploaderAvatar||"";subs=s.uploaderSubscriberCount;
+    related=(s.relatedStreams||[]).filter(v=>vidOf(v.url)&&vidOf(v.url)!==id);
+  }catch(e){}
+  if(!meta){
+    try{const o=await (await fetch("https://noembed.com/embed?url=https://www.youtube.com/watch?v="+id)).json();
+      meta={title:o.title||"فيديو",thumbnail_url:o.thumbnail_url};chanName=o.author_name||"";}catch(e){meta={title:"فيديو"}}
+    try{const q=meta.title.split(/[|\-–]/)[0].trim();
+      related=((await api("/search?q="+encodeURIComponent(q)+"&filter=videos")).items||[]).filter(v=>vidOf(v.url)&&vidOf(v.url)!==id).slice(0,20);
+      const first=related.find(v=>v.uploaderName===chanName)||related[0];
+      if(first){chanId=chanOf(first.uploaderUrl);chanAvatar=first.uploaderAvatar||""}
+    }catch(e){}
+  }
+  currentRelated=related;
+  currentVideo={id,title:meta.title||"فيديو",thumbnail:meta.thumbnail_url||("https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"),uploaderName:chanName,uploaderUrl:chanId?"/channel/"+chanId:"",uploaderAvatar:chanAvatar,views};
+  const hist=store.get("history",[]).filter(v=>v.id!==id);hist.unshift(currentVideo);store.set("history",hist.slice(0,100));
+  const liked=store.get("liked",[]).some(v=>v.id===id),saved=store.get("saved",[]).some(v=>v.id===id);
+  const isSub=chanId&&store.get("subs",[]).some(c=>c.id===chanId);
+  const prev=watchStack.length>1?watchStack[watchStack.length-2]:null;
+  const next=related[0]?vidOf(related[0].url):null;
+  app.innerHTML=`<div class="watch ${theaterOn?"theater":""}" id="watchGrid">
+   <div>
+    <div class="stage">
+      ${ambientOn?`<div class="ambient" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"></div>`:""}
+      <div class="playerbox" id="playerBox"><iframe src="${embedSrc(id)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="مشغّل"></iframe></div>
+    </div>
+    <div class="controls">
+      <button class="pill" ${prev?"":"disabled"} onclick="goWatch('${prev||""}')">⏮ السابق</button>
+      <button class="pill" ${next?"":"disabled"} onclick="goWatch('${next||""}')" title="${esc(related[0]?.title||"")}">التالي ⏭</button>
+      <button class="pill" onclick="openFs('${id}')">⛶ شاشة كاملة</button>
+      <button class="pill ${theaterOn?"on":""}" onclick="toggleTheater()">▭ المسرح</button>
+      <button class="pill ${ambientOn?"on":""}" onclick="toggleAmbient()">💡 إضاءة سينمائية</button>
+    </div>
+    <h1 class="vtitle">${esc(meta.title||"")}</h1>
+    <div class="chanrow">
+      ${chanAvatar?`<img src="${esc(chanAvatar)}" alt="">`:""}
+      <div style="flex:1;min-width:140px"><b ${chanId?`style="cursor:pointer" onclick="location.hash='#/channel/${chanId}'"`:""}>${esc(chanName)}</b>
+      <div class="meta">${subs!=null?fmtNum(subs)+" مشترك":""}</div></div>
+      ${chanId?`<button class="subbtn ${isSub?"on":""}" id="subBtn" onclick="toggleSub('${chanId}','${esc(chanName).replace(/'/g,"\\'")}','${esc(chanAvatar)}')">${isSub?"مشترك ✓":"اشترك"}</button>`:""}
+      <button class="pill ${liked?"on":""}" id="likeBtn" onclick="toggleList('liked','likeBtn')">👍 ${likes!=null?fmtNum(likes):"إعجاب"}</button>
+      <button class="pill ${saved?"on":""}" id="saveBtn" onclick="toggleList('saved','saveBtn')">🔖 حفظ</button>
+      <button class="pill" onclick="addToPlaylist()">➕ قائمة</button>
+      <button class="pill" onclick="shareVideo('${id}')">↗ مشاركة</button>
+    </div>
+    <div class="desc">${views!=null?fmtNum(views)+" مشاهدة\n":""}${esc(desc||"لا يوجد وصف متاح لهذا الفيديو حاليًا.")}</div>
+    <div id="comments"><div class="spin"></div></div>
+   </div>
+   <aside><h2 class="sec" style="margin-top:0">ذات صلة</h2>${related.map(v=>{const rid=vidOf(v.url);return `<div class="relitem" onclick="goWatch('${rid}')"><div class="thumb"><img loading="lazy" src="${esc(thumbOf(v,rid))}" alt="">${v.duration?`<span class="dur">${fmtDur(v.duration)}</span>`:""}</div><div><h3>${esc(v.title)}</h3><div class="meta">${esc(v.uploaderName||"")}<br>${v.views!=null?fmtNum(v.views)+" مشاهدة":""}${v.uploaded?" • "+ago(v.uploaded):""}</div></div></div>`}).join("")||'<div class="meta">لا توجد فيديوهات ذات صلة</div>'}</aside>
+  </div>`;
+  loadComments(id);
+}
+window.toggleTheater=()=>{theaterOn=!theaterOn;store.set("theater",theaterOn);$("#watchGrid").classList.toggle("theater",theaterOn);routeSoft()};
+window.toggleAmbient=()=>{ambientOn=!ambientOn;store.set("ambient",ambientOn);watch(currentVideo.id)};
+function routeSoft(){/* تحديث حالة الأزرار دون إعادة تحميل الفيديو */}
+window.toggleSub=(cid,name,avatar)=>{
+  let subs=store.get("subs",[]);
+  if(subs.some(c=>c.id===cid)){subs=subs.filter(c=>c.id!==cid);toast("ألغيت الاشتراك")}
+  else{subs.push({id:cid,name,avatar});toast("اشتركت في "+name)}
+  store.set("subs",subs);const b=$("#subBtn");if(b){const on=subs.some(c=>c.id===cid);b.className="subbtn "+(on?"on":"");b.textContent=on?"مشترك ✓":"اشترك"}
+};
+window.toggleList=(key,btnId)=>{
+  let list=store.get(key,[]);
+  if(list.some(v=>v.id===currentVideo.id)){list=list.filter(v=>v.id!==currentVideo.id);toast("تمت الإزالة")}
+  else{list.unshift(currentVideo);toast(key==="liked"?"أعجبك الفيديو":"حُفظ في المشاهدة لاحقًا")}
+  store.set(key,list);const b=document.getElementById(btnId);if(b)b.classList.toggle("on",list.some(v=>v.id===currentVideo.id));
+};
+window.addToPlaylist=()=>{
+  const pls=store.get("playlists",{});
+  const names=Object.keys(pls);
+  const name=prompt("اسم القائمة"+(names.length?" (الموجودة: "+names.join("، ")+")":"")+":",names[0]||"قائمتي");
+  if(!name)return;
+  pls[name]=pls[name]||[];
+  if(!pls[name].some(v=>v.id===currentVideo.id))pls[name].unshift(currentVideo);
+  store.set("playlists",pls);toast("أُضيف إلى «"+name+"»");
+};
+window.shareVideo=async id=>{
+  const url=location.origin+location.pathname+"#/watch/"+id;
+  try{await navigator.clipboard.writeText(url);toast("نُسخ الرابط")}catch{prompt("انسخ الرابط:",url)}
+};
+
+/* ---------- comments ---------- */
+let commentSort="top",allComments=[];
+function ageScore(t){const m=String(t||"").match(/(\d+)\s*(second|minute|hour|day|week|month|year)/);if(!m)return 1e12;const mult={second:1,minute:60,hour:3600,day:86400,week:604800,month:2592000,year:31536000};return +m[1]*mult[m[2]]}
+function commentHtml(c){
+  return `<div class="comment"><div class="cav">${c.thumbnail?`<img src="${esc(c.thumbnail)}" alt="">`:esc((c.author||"؟").replace("@","").charAt(0).toUpperCase())}</div>
+  <div style="flex:1;min-width:0"><div class="who"><b>${esc(c.author||"")}</b> • ${esc(c.commentedTime||"")}${c.pinned?'<span class="badge">📌 مثبّت</span>':""}${c.channelOwner?'<span class="badge">صاحب القناة</span>':""}${c.verified?'<span class="badge">✓ موثّق</span>':""}${c.hearted?" ❤️":""}</div>
+  <p>${esc(c.commentText||"")}</p>
+  <div class="meta">👍 ${fmtNum(c.likeCount||0)}${c.replyCount?` &nbsp;<button style="color:#3ea6ff" onclick="loadReplies(this,'${encodeURIComponent(c.repliesPage||"")}')">عرض ${fmtNum(c.replyCount)} رد</button>`:""}</div>
+  <div class="repliesBox"></div></div></div>`;
+}
+async function loadComments(id){
+  const box=$("#comments");if(!box)return;
+  try{
+    const d=await api("/comments/"+id);
+    allComments=d.comments||[];
+    const render=()=>{
+      const list=commentSort==="new"?[...allComments].sort((a,b)=>ageScore(a.commentedTime)-ageScore(b.commentedTime)):allComments;
+      box.innerHTML=`<div class="sortrow"><h2 class="sec">${d.commentCount!=null?Number(d.commentCount).toLocaleString("ar")+" تعليق":"التعليقات"}</h2>
+        <button class="chip ${commentSort==="top"?"on":""}" onclick="setSort('top')">الأهم</button>
+        <button class="chip ${commentSort==="new"?"on":""}" onclick="setSort('new')">الأحدث</button></div>
+        ${list.map(commentHtml).join("")||'<div class="meta">لا توجد تعليقات</div>'}
+        ${d.nextpage?`<button class="pill" id="moreComments">عرض المزيد من التعليقات</button>`:""}`;
+      const more=$("#moreComments");
+      if(more)more.onclick=async()=>{more.disabled=true;more.textContent="جارٍ التحميل…";
+        try{const nd=await api("/comments/"+id+"?nextpage="+encodeURIComponent(d.nextpage));
+          allComments=allComments.concat(nd.comments||[]);d.nextpage=nd.nextpage;render();
+        }catch(e){more.disabled=false;more.textContent="عرض المزيد من التعليقات";toast("تعذّر تحميل المزيد")}};
+    };
+    window.setSort=s=>{commentSort=s;render()};
+    render();
+  }catch(e){box.innerHTML='<div class="meta">تعذّر تحميل التعليقات <button class="pill" onclick="loadComments(\''+id+'\')">إعادة المحاولة</button></div>'}
+}
+window.loadComments=loadComments;
+window.loadReplies=async(btn,enc)=>{
+  const box=btn.closest(".comment").querySelector(".repliesBox");
+  btn.disabled=true;btn.textContent="جارٍ التحميل…";
+  try{
+    const d=await api("/comments/"+currentVideo.id+"?nextpage="+enc);
+    box.innerHTML='<div class="replies">'+(d.comments||[]).map(commentHtml).join("")+"</div>";
+    btn.style.display="none";
+  }catch(e){btn.disabled=false;btn.textContent="عرض الردود";toast("تعذّر تحميل الردود")}
+};
+
+/* ---------- fullscreen with rotation ---------- */
+let fsId=null,fsRotate=store.get("fsRotate",true);
+function layoutFs(){
+  const rot=$("#fsRot"),portrait=innerHeight>innerWidth;
+  if(fsRotate&&portrait){rot.style.width=innerHeight+"px";rot.style.height=innerWidth+"px";rot.style.transform="translate(-50%,-50%) rotate(90deg)"}
+  else{rot.style.width="100vw";rot.style.height="100vh";rot.style.transform="translate(-50%,-50%)"}
+}
+window.openFs=id=>{
+  fsId=id;$("#fs").classList.add("open");
+  $("#fsRot").innerHTML=`<iframe src="${embedSrc(id)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="مشغّل"></iframe>`;
+  layoutFs();
+};
+function closeFs(){$("#fs").classList.remove("open");$("#fsRot").innerHTML="";fsId=null}
+$("#fsExit").onclick=closeFs;
+$("#fsRotate").onclick=()=>{fsRotate=!fsRotate;store.set("fsRotate",fsRotate);layoutFs()};
+$("#fsPrev").onclick=()=>{const p=watchStack[watchStack.length-2];if(p){closeFs();goWatch(p)}};
+$("#fsNext").onclick=()=>{const n=currentRelated[0]&&vidOf(currentRelated[0].url);if(n){closeFs();goWatch(n)}};
+addEventListener("resize",()=>{if(fsId)layoutFs()});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&fsId)closeFs();
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==="f"&&currentVideo)openFs(currentVideo.id);
+  if(e.key==="t"&&currentVideo)toggleTheater();
+});
+
+/* ---------- shorts ---------- */
+async function shortsPage(startId){
+  loading();
+  try{
+    let items=(await api("/search?q="+encodeURIComponent("shorts الجزائر")+"&filter=videos")).items||[];
+    items=items.filter(v=>vidOf(v.url)&&(v.isShort||(v.duration&&v.duration<=62)||true));
+    if(startId&&!items.some(v=>vidOf(v.url)===startId))items.unshift({url:"/watch?v="+startId,title:"Short",thumbnail:"https://i.ytimg.com/vi/"+startId+"/hqdefault.jpg"});
+    app.innerHTML=`<div class="shortsfeed" id="shortsFeed">${items.map(v=>{const id=vidOf(v.url);return `
+      <div class="shortitem" data-id="${id}"><div class="shortbox">
+        <img loading="lazy" src="${esc(thumbOf(v,id))}" alt="">
+        <div class="shortinfo"><b>${esc(v.uploaderName||"")}</b><div>${esc(v.title||"")}</div></div>
+        <div class="shortrail">
+          <button title="إعجاب" onclick="shortLike(this,'${id}','${esc(v.title||"").replace(/'/g,"\\'")}')">👍</button>
+          <button title="فتح كفيديو" onclick="goWatch('${id}')">↗</button>
+          <button title="مشاركة" onclick="shareVideo('${id}')">⤴</button>
+        </div>
+      </div></div>`}).join("")}</div>`;
+    const feed=$("#shortsFeed");
+    const activate=el=>{
+      feed.querySelectorAll("iframe").forEach(f=>{const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+f.dataset.id+"/hqdefault.jpg";f.replaceWith(img)});
+      const box=el.querySelector(".shortbox"),img=box.querySelector("img");
+      if(img){const f=document.createElement("iframe");f.dataset.id=el.dataset.id;
+        f.src=embedSrc(el.dataset.id,"&loop=1&playlist="+el.dataset.id);
+        f.allow="autoplay; encrypted-media";f.title="Short";img.replaceWith(f)}
+    };
+    const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0.6)activate(e.target)}),{root:feed,threshold:[0.6]});
+    feed.querySelectorAll(".shortitem").forEach(el=>obs.observe(el));
+    if(startId){const t=feed.querySelector(`[data-id="${startId}"]`);if(t)t.scrollIntoView()}
+  }catch(e){fail()}
+}
+window.shortLike=(btn,id,title)=>{
+  let list=store.get("liked",[]);
+  if(list.some(v=>v.id===id)){list=list.filter(v=>v.id!==id);btn.style.background=""}
+  else{list.unshift({id,title,thumbnail:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"});btn.style.background="#ff0033";toast("أعجبك الشورت")}
+  store.set("liked",list);
+};
+
+/* ---------- channel / subs / library ---------- */
+async function channelPage(cid){
+  loading();
+  try{
+    const c=await api("/channel/"+cid);
+    const isSub=store.get("subs",[]).some(x=>x.id===cid);
+    app.innerHTML=`${c.bannerUrl?`<img class="banner" src="${esc(c.bannerUrl)}" alt="">`:""}
+    <div class="chanhead"><img class="av" src="${esc(c.avatarUrl||"")}" alt="">
+      <div style="flex:1;min-width:200px"><h1 style="margin:0 0 6px">${esc(c.name||"")}${c.verified?" ✓":""}</h1>
+      <div class="meta">${c.subscriberCount!=null?fmtNum(c.subscriberCount)+" مشترك":""}</div>
+      <div class="meta" style="max-width:700px">${esc((c.description||"").slice(0,300))}</div></div>
+      <button class="subbtn ${isSub?"on":""}" id="subBtn" onclick="toggleSub('${cid}','${esc(c.name||"").replace(/'/g,"\\'")}','${esc(c.avatarUrl||"")}')">${isSub?"مشترك ✓":"اشترك"}</button></div>
+    <div class="grid">${(c.relatedStreams||[]).map(card).join("")}</div>`;
+  }catch(e){fail("تعذّر تحميل القناة")}
+}
+async function subsPage(){
+  const subs=store.get("subs",[]);
+  if(!subs.length){app.innerHTML='<div class="empty">ما اشتركتش في حتى قناة بعد.<br>افتح أي فيديو واضغط «اشترك».</div>';return}
+  loading();
+  let all=[];
+  for(const c of subs.slice(0,12)){
+    try{const d=await api("/channel/"+c.id);all=all.concat((d.relatedStreams||[]).slice(0,8))}catch(e){}
+  }
+  all.sort((a,b)=>(b.uploaded||0)-(a.uploaded||0));
+  app.innerHTML=`<h2 class="sec">أحدث فيديوهات اشتراكاتك</h2>
+    <div class="chips">${subs.map(c=>`<button class="chip" onclick="location.hash='#/channel/${c.id}'">${esc(c.name)}</button>`).join("")}</div>
+    <div class="grid">${all.map(card).join("")||'<div class="meta">لا توجد فيديوهات</div>'}</div>`;
+}
+function libraryPage(){
+  const hist=store.get("history",[]),liked=store.get("liked",[]),saved=store.get("saved",[]),pls=store.get("playlists",{});
+  const toCard=v=>card({url:"/watch?v="+v.id,title:v.title,thumbnail:v.thumbnail,uploaderName:v.uploaderName,uploaderAvatar:v.uploaderAvatar,views:v.views});
+  const sec=(t,list)=>list.length?`<h2 class="sec">${t}</h2><div class="grid">${list.map(toCard).join("")}</div>`:"";
+  app.innerHTML=`<h2 class="sec">أنت</h2>
+    ${sec("السجل",hist)}${sec("المشاهدة لاحقًا",saved)}${sec("الفيديوهات المعجبة",liked)}
+    ${Object.entries(pls).map(([n,list])=>sec("قائمة: "+esc(n),list)).join("")}
+    ${!hist.length&&!liked.length&&!saved.length?'<div class="empty">السجل فارغ، شاهد فيديو ويظهر هنا.</div>':""}
+    <div style="padding:26px 0"><button class="pill" onclick="if(confirm('مسح السجل؟')){localStorage.removeItem('simo-yt-history');route()}">مسح السجل</button></div>`;
+}
+
+/* ---------- search box ---------- */
+const input=$("#searchInput"),sug=$("#suggest");
+function extractId(text){
+  const m=String(text).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+  return m?m[1]:null;
+}
+$("#searchForm").onsubmit=e=>{
+  e.preventDefault();sug.style.display="none";
+  const q=input.value.trim();if(!q)return;
+  const id=extractId(q);
+  if(id){location.hash="#/watch/"+id;return}
+  searchFilter="all";location.hash="#/search/"+encodeURIComponent(q);
+};
+let sugT;
+input.addEventListener("input",()=>{
+  clearTimeout(sugT);const q=input.value.trim();
+  if(q.length<2||extractId(q)){sug.style.display="none";return}
+  sugT=setTimeout(async()=>{
+    try{
+      const d=await api("/opensearch/suggestions?query="+encodeURIComponent(q));
+      const list=(d&&d[1])||[];
+      if(!list.length){sug.style.display="none";return}
+      sug.innerHTML=list.slice(0,10).map(s=>`<button type="button">🔍 ${esc(s)}</button>`).join("");
+      sug.style.display="block";
+      sug.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{input.value=list[i];sug.style.display="none";searchFilter="all";location.hash="#/search/"+encodeURIComponent(list[i])});
+    }catch(e){sug.style.display="none"}
+  },250);
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".searchwrap"))sug.style.display="none"});
+
+/* ---------- router ---------- */
+function route(){
+  renderNav();closeFs();
+  const h=location.hash||"#/";
+  if(h==="#/"||h==="#")return home();
+  if(h.startsWith("#/search/"))return searchPage(decodeURIComponent(h.slice(9)));
+  if(h.startsWith("#/watch/"))return watch(h.slice(8));
+  if(h==="#/shorts")return shortsPage(null);
+  if(h.startsWith("#/shorts/"))return shortsPage(h.slice(9));
+  if(h.startsWith("#/channel/"))return channelPage(h.slice(10));
+  if(h==="#/subs")return subsPage();
+  if(h==="#/library")return libraryPage();
+  home();
+}
+window.route=route;
+addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
