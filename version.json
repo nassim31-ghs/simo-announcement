@@ -1,7 +1,7 @@
 {
-  "versionCode": 59,
-  "versionName": "6.8",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.8/app-arm64-v8a-debug.apk",
-  "notes": "إصلاح خطأ 152 وبدء الموسيقى وفلاتر يوتيوب والرجوع من الشاشة الكاملة",
+  "versionCode": 70,
+  "versionName": "6.19",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/v6.19/app-arm64-v8a-debug.apk",
+  "notes": "إصدار Nayora 6.19",
   "forceUpdate": false
 }
