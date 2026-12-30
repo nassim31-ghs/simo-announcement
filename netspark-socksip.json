@@ -1,14 +1,14 @@
 {
-  "versionCode": 132,
-  "versionName": "15.14.12",
-  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v132/SmokSIP-v132.apk",
-  "notes": "الاسم الجديد SmokSIP + يتثبت جنب الأصلية + تذكير كل 3 ساعات",
+  "versionCode": 143,
+  "versionName": "15.14.23",
+  "apkUrl": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v143/SmokSIP-v143.apk",
+  "notes": "تجديد السيرفر مباشرة بلا إعلان + تصدير .smok مقفل",
   "forceUpdate": false,
   "announcement": {
-    "id": "smoksip-rename-1",
-    "title": "التطبيق ولّى اسمو SmokSIP 🔥",
-    "message": "خوتي، التطبيق تبدّل اسمو إلى SmokSIP باش ما يتخلطش مع التطبيق الأول. قبل ما تثبّت النسخة الجديدة، صدّر الكونفيغات تاعك بصيغة .spark واحتفظ بيها، من بعد استوردها في SmokSIP. النسخة الجديدة تتثبّت جنب الأصلية عادي، والتذكير بالصلاة على النبي يوصلك كل 3 ساعات 🌺",
-    "link": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v132/SmokSIP-v132.apk",
+    "id": "smoksip-v143-direct-renew",
+    "title": "SmokSIP v143 🔥 التجديد ولى مباشر",
+    "message": "خوتي، تحديث SmokSIP v143: تجديد السيرفرات المدمجة ولى مباشرة بلا إعلان، والكونفيغات تتصدّر بصيغة .smok مقفلة. تابعونا: قناة NetSparkDz https://t.me/NetSparkDz وقناة Smoker https://t.me/ft_tp",
+    "link": "https://github.com/nassim31-ghs/simo-announcement/releases/download/spark-v143/SmokSIP-v143.apk",
     "image": ""
   }
 }
